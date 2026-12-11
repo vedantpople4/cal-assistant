@@ -1,4 +1,4 @@
-anthropic>=0.40
+google-genai>=3.9
 flask>=3.0
 requests>=2.32
 python-dotenv>=1.0
