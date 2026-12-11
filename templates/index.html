@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cal Assistant</title>
+<style>
+body{font:15px/1.5 system-ui;margin:0;background:#f6f6f7;display:flex;justify-content:center}
+#app{width:100%;max-width:680px;height:100vh;display:flex;flex-direction:column}
+#log{flex:1;overflow:auto;padding:16px}
+.m{max-width:85%;padding:9px 13px;margin:6px 0;border-radius:14px;white-space:pre-wrap}
+.u{background:#111;color:#fff;margin-left:auto}.a{background:#fff;border:1px solid #e3e3e6}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e3e6;background:#fff}
+input{flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font:inherit}
+button{padding:10px 16px;border:0;border-radius:10px;background:#111;color:#fff;font:inherit}
+</style></head><body><div id="app"><div id="log"><div class="m a">Hi! Try: "what's on my calendar tomorrow?" or "book a 30-min intro Thursday afternoon".</div></div>
+<form id="f"><input id="i" placeholder="Message…" autofocus autocomplete="off"><button>Send</button></form></div>
+<script>
+let session=null;const log=document.getElementById('log'),i=document.getElementById('i');
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const t=i.value.trim();if(!t)return;i.value='';add(t,'u');const w=add('…','a');
+try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t,session})});const j=await r.json();session=j.session;w.textContent=j.reply}catch(x){w.textContent='Network error'}};
+</script></body></html>
