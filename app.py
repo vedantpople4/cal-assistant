@@ -28,15 +28,13 @@ def index():
 @app.post("/chat")
 def chat():
     sid = request.json.get("session") or str(uuid.uuid4())
-    hist = SESSIONS.setdefault(sid, [])
-    hist.append({"role": "user", "content": request.json["message"]})
+    state = SESSIONS.setdefault(sid, {})
     try:
-        reply = agent.chat(hist, ctx())
+        reply = agent.chat(state, request.json["message"], ctx())
     except Exception as e:
-        hist.pop()
         return jsonify(session=sid, reply=f"Error: {e}"), 500
     return jsonify(session=sid, reply=reply)
 
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=False)
+    app.run(port=5001, debug=False)
